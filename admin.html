@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản trị - PolyShop Admin</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/src/styles/main.css">
+    <link rel="stylesheet" href="/src/styles/admin.css">
+    <link rel="stylesheet" href="/src/styles/responsive.css">
+</head>
+
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-logo">
+                <h2>Poly<span>Shop</span> Admin</h2>
+            </div>
+
+            <nav>
+                <ul class="admin-menu">
+                    <li>
+                        <a href="#dashboard" class="menu-link active" data-page="dashboard">
+                            <span class="menu-icon">📊</span>
+                            <span>Tổng quan</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#categories" class="menu-link" data-page="categories">
+                            <span class="menu-icon">📁</span>
+                            <span>Danh mục</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#products" class="menu-link" data-page="products">
+                            <span class="menu-icon">📦</span>
+                            <span>Sản phẩm</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#orders" class="menu-link" data-page="orders">
+                            <span class="menu-icon">🛒</span>
+                            <span>Đơn hàng</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/index.html" class="menu-link">
+                            <span class="menu-icon">🏠</span>
+                            <span>Về trang chủ</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main" id="admin-content">
+            <!-- Content will be loaded dynamically -->
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="/src/admin.js"></script>
+</body>
+
+</html>

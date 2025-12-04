@@ -1,0 +1,190 @@
+/* ===========================
+   POLY SHOP - RESPONSIVE STYLES
+   Mobile & Tablet adjustments
+   =========================== */
+
+/* 
+  NOTE:
+  - Các class ở đây dựa trên main.css & admin.css hiện có:
+    .container, .header-content, .nav-list, .hero,
+    .products-grid, .cart-container, .cart-items, .cart-summary,
+    .checkout-container, .admin-container, .admin-sidebar, .admin-main, v.v.
+*/
+
+/* ===== Tablet (<= 1024px) ===== */
+@media (max-width: 1024px) {
+  /* Giảm padding container */
+  .container {
+    padding: 0 var(--spacing-md);
+  }
+
+  /* Header: co lại khoảng cách */
+  .header-content {
+    padding: var(--spacing-md) 0;
+  }
+
+  /* Products grid: ít cột hơn */
+  .products-grid {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: var(--spacing-lg);
+  }
+
+  /* Checkout layout: 1 cột trên màn hình vừa */
+  .checkout-container {
+    grid-template-columns: 1.2fr 1fr;
+  }
+
+  /* Admin layout: sidebar nhỏ lại */
+  .admin-container {
+    grid-template-columns: 220px 1fr;
+  }
+}
+
+/* ===== Mobile (<= 768px) ===== */
+@media (max-width: 768px) {
+  /* Base typography */
+  h1 {
+    font-size: 2rem;
+  }
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  /* Container full width hơn */
+  .container {
+    padding: 0 var(--spacing-md);
+  }
+
+  /* Header: chuyển menu sang dạng cột đơn giản (không hamburger để tránh JS thêm) */
+  .header-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+  }
+
+  .nav-list {
+    width: 100%;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+    flex-wrap: wrap;
+  }
+
+  /* Hero section */
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-content {
+    order: 1;
+  }
+
+  .hero-image {
+    order: 0;
+    margin-bottom: var(--spacing-lg);
+  }
+
+  /* Products grid: 2 cột hoặc 1 cột tùy màn hình */
+  .products-grid {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  }
+
+  /* Cart page */
+  .cart-container {
+    flex-direction: column;
+  }
+
+  .cart-items,
+  .cart-summary {
+    width: 100%;
+  }
+
+  .cart-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+  }
+
+  .quantity-control {
+    flex-wrap: wrap;
+  }
+
+  /* Checkout page */
+  .checkout-container {
+    grid-template-columns: 1fr;
+  }
+
+  .checkout-form,
+  .order-summary {
+    padding: var(--spacing-lg);
+  }
+
+  /* Admin layout: sidebar lên trên */
+  .admin-container {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-sidebar {
+    position: static;
+    height: auto;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-lg);
+  }
+
+  .admin-logo {
+    margin-bottom: 0;
+  }
+
+  .admin-menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+  }
+
+  .admin-main {
+    padding: var(--spacing-lg);
+  }
+
+  .table-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+  }
+
+  .table-actions {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .search-box input {
+    width: 100%;
+  }
+}
+
+/* ===== Small Mobile (<= 480px) ===== */
+@media (max-width: 480px) {
+  .section-title {
+    font-size: 1.5rem;
+  }
+
+  .btn,
+  .btn-primary,
+  .btn-outline {
+    width: 100%;
+    text-align: center;
+  }
+
+  .product-card {
+    padding: var(--spacing-md);
+  }
+
+  .hero-cta {
+    flex-direction: column;
+  }
+}
+
+

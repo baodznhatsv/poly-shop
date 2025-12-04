@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh toán - PolyShop</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/src/styles/main.css">
+    <link rel="stylesheet" href="/src/styles/responsive.css">
+    <style>
+        .checkout-section {
+            padding: var(--spacing-2xl) 0;
+        }
+
+        .checkout-container {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: var(--spacing-xl);
+        }
+
+        .checkout-form,
+        .order-summary {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow);
+            padding: var(--spacing-xl);
+        }
+
+        .form-section-title {
+            font-size: 1.25rem;
+            margin-bottom: var(--spacing-lg);
+            padding-bottom: var(--spacing-md);
+            border-bottom: 2px solid var(--lighter-gray);
+        }
+
+        .order-item {
+            display: flex;
+            gap: var(--spacing-md);
+            padding: var(--spacing-md) 0;
+            border-bottom: 1px solid var(--lighter-gray);
+        }
+
+        .order-item-image {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--radius);
+            object-fit: cover;
+        }
+
+        .order-item-info {
+            flex: 1;
+        }
+
+        .order-item-name {
+            font-weight: 600;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .order-item-qty {
+            font-size: 0.875rem;
+            color: var(--gray);
+        }
+
+        .order-item-price {
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        @media (max-width: 968px) {
+            .checkout-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <div id="header"></div>
+
+    <!-- Checkout Section -->
+    <section class="checkout-section">
+        <div class="container">
+            <h1 class="section-title">Thanh toán</h1>
+
+            <div class="checkout-container">
+                <!-- Checkout Form -->
+                <div class="checkout-form">
+                    <h2 class="form-section-title">Thông tin giao hàng</h2>
+
+                    <form id="checkout-form">
+                        <div class="form-group">
+                            <label class="form-label" for="customer_name">Họ và tên *</label>
+                            <input type="text" id="customer_name" name="customer_name" class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="customer_email">Email *</label>
+                            <input type="email" id="customer_email" name="customer_email" class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="customer_phone">Số điện thoại *</label>
+                            <input type="tel" id="customer_phone" name="customer_phone" class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="customer_address">Địa chỉ giao hàng *</label>
+                            <textarea id="customer_address" name="customer_address" class="form-textarea"
+                                required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="note">Ghi chú đơn hàng</label>
+                            <textarea id="note" name="note" class="form-textarea"
+                                placeholder="Ghi chú thêm về đơn hàng (không bắt buộc)"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.125rem;">
+                            Đặt hàng
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="order-summary">
+                    <h2 class="form-section-title">Đơn hàng của bạn</h2>
+
+                    <div id="order-items">
+                        <!-- Order items will be rendered here -->
+                    </div>
+
+                    <div style="margin-top: var(--spacing-lg);">
+                        <div class="summary-row">
+                            <span>Tạm tính:</span>
+                            <span id="subtotal">0 ₫</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Phí vận chuyển:</span>
+                            <span>30,000 ₫</span>
+                        </div>
+                        <div class="summary-total">
+                            <span>Tổng cộng:</span>
+                            <span class="summary-total-value" id="total">0 ₫</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <div id="footer"></div>
+
+    <!-- Scripts -->
+    <script type="module" src="/src/pages/CheckoutPage.js"></script>
+    <script type="module" src="/src/pages/ThankYouPage.js"></script>
+</body>
+
+</html>
